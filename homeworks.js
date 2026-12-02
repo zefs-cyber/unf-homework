@@ -33,5 +33,14 @@ window.HOMEWORKS = [
     title: "Рефрейминг",
     subtitle: "30 фраз: смена рамки от оценки к решению",
     path: "hw/2026-10-07-reframing/index.html"
+  },
+  {
+    id: "2026-11-25-seven-days",
+    module: "m2",
+    date: "2026-11-25",
+    type: "ДЗ",
+    title: "Семь дней моего слова",
+    subtitle: "3 обязательства, выбрано №3: есть 3 раза в день",
+    path: "hw/2026-11-25-seven-days/index.html"
   }
 ];

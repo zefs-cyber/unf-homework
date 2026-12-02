@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Семь дней моего слова</title>
+<script>try{if(window.top!==window.self)document.documentElement.classList.add("embedded");const th=localStorage.getItem("argTheme");if(th)document.documentElement.dataset.theme=th}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f2; --surface:#ffffff; --surface-2:#f0eee9; --text:#1c1b19; --muted:#6b675f; --line:#e2dfd8;
+  --good:#1f7a4d; --good-bg:#e5f4ec; --focus:#e0b400;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#151513; --surface:#1e1e1b; --surface-2:#262622; --text:#efede8; --muted:#a19d94; --line:#34332e;
+    --good:#6fd39f; --good-bg:#16301f; --shadow:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#151513; --surface:#1e1e1b; --surface-2:#262622; --text:#efede8; --muted:#a19d94; --line:#34332e;
+  --good:#6fd39f; --good-bg:#16301f; --shadow:none; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Golos Text",-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5}
+button{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.head{display:flex;align-items:center;gap:24px;padding:14px 0;flex-wrap:wrap}
+.head h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.01em}
+.head .meta{color:var(--muted);font-size:14px}
+.head .spacer{flex:1}
+.embedded .head .meta,.embedded #themeBtn{display:none}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px;color:var(--muted);white-space:nowrap}
+.btn:hover{color:var(--text)}
+
+main.wrap{padding-top:22px;padding-bottom:60px}
+.task{background:var(--text);color:var(--bg);border-radius:12px;padding:14px 18px;margin-bottom:22px}
+.task .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+.task p{margin:4px 0 0;font-size:16px}
+h2{font-size:18px;margin:30px 0 12px;font-weight:700}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:15px}
+.fact span{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+.top{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+@media (max-width:780px){.top{grid-template-columns:1fr}}
+.commit{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.commit li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow);color:var(--muted)}
+.commit .n{font-weight:700;font-size:15px;min-width:24px}
+.commit .t{flex:1}
+.commit li.pick{background:var(--good-bg);border-color:var(--good);color:var(--text)}
+.commit li.pick .n{color:var(--good)}
+.badge{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--good);color:var(--bg);white-space:nowrap;align-self:center}
+.sheet{margin:0}
+.sheet button{all:unset;cursor:zoom-in;display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.sheet img{display:block;width:100%;height:auto}
+.sheet figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.grid button{all:unset;cursor:zoom-in;display:block;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:var(--surface-2);box-shadow:var(--shadow)}
+.grid button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.grid button:hover img{transform:scale(1.03)}
+.grid .num{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px}
+
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:20}
+.lb.show{display:flex}
+.lb img{max-width:92vw;max-height:86vh;border-radius:8px;display:block}
+.lb .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#ddd;font-size:14px}
+.lb button{position:absolute;background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:999px;width:44px;height:44px;font-size:22px;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.25)}
+.lb .x{top:14px;right:14px}.lb .pv{left:14px;top:50%;transform:translateY(-50%)}.lb .nx{right:14px;top:50%;transform:translateY(-50%)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="head">
+    <h1>Семь дней моего слова</h1>
+    <span class="meta">УНФ · Домашняя работа · Занятие 02</span>
+    <span class="spacer"></span>
+    <button class="btn" id="themeBtn" title="Сменить тему">◐ Тема</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="task">
+    <div class="lbl">Задание</div>
+    <p>Сформулировать три реальных рабочих обязательства. Руководитель выбирает одно, и его нужно выполнять 7 рабочих дней подряд.</p>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><span>Участник</span>Машрабов Д</div>
+    <div class="fact"><span>Руководитель</span>Мансуров А</div>
+    <div class="fact"><span>Период</span>25.11 – 3.12</div>
+  </div>
+
+  <h2>Три обязательства</h2>
+  <div class="top">
+    <ol class="commit">
+      <li><span class="n">01</span><span class="t">Провести Анализ возможных характеристик для CPU миниПК</span></li>
+      <li><span class="n">02</span><span class="t">Прописать онбординг для 1ф сисадминов на 3 месяца (все мелкие задачи)</span></li>
+      <li class="pick"><span class="n">03</span><span class="t">Следить за тем чтобы я кушал 3 раза в день (ПП)</span><span class="badge">✓ Выбрано</span></li>
+    </ol>
+    <figure class="sheet">
+      <button data-i="0" aria-label="Открыть фото бланка"><img src="img/blank.jpg" alt="Бланк домашней работы «Семь дней моего слова» с тремя обязательствами"></button>
+      <figcaption>Бланк с обязательствами</figcaption>
+    </figure>
+  </div>
+
+  <h2>Отчёт: фото приёмов пищи <span style="color:var(--muted);font-weight:500;font-size:15px" id="cnt"></span></h2>
+  <ul class="grid" id="grid"></ul>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+  <img id="lbImg" alt="">
+  <div class="cap" id="lbCap"></div>
+  <button class="pv" id="lbPrev" aria-label="Предыдущее">‹</button>
+  <button class="nx" id="lbNext" aria-label="Следующее">›</button>
+  <button class="x" id="lbX" aria-label="Закрыть">×</button>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const MEALS=13;
+const PICS=[{src:"img/blank.jpg",cap:"Бланк с обязательствами"}];
+for(let i=1;i<=MEALS;i++)PICS.push({src:`img/meal-${String(i).padStart(2,"0")}.jpg`,cap:`Приём пищи ${i} из ${MEALS}`});
+
+$("#cnt").textContent=`· ${MEALS} фото`;
+$("#grid").innerHTML=PICS.slice(1).map((p,k)=>
+  `<li><button data-i="${k+1}" aria-label="${p.cap}"><img src="${p.src}" alt="${p.cap}" loading="lazy"><span class="num">${k+1}</span></button></li>`).join("");
+
+let cur=0;
+function show(i){cur=(i+PICS.length)%PICS.length;$("#lbImg").src=PICS[cur].src;$("#lbImg").alt=PICS[cur].cap;$("#lbCap").textContent=PICS[cur].cap;$("#lb").classList.add("show")}
+function close(){$("#lb").classList.remove("show")}
+document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>show(+b.dataset.i));
+$("#lbPrev").onclick=e=>{e.stopPropagation();show(cur-1)};
+$("#lbNext").onclick=e=>{e.stopPropagation();show(cur+1)};
+$("#lbX").onclick=close;
+$("#lb").onclick=e=>{if(e.target.id==="lb")close()};
+addEventListener("keydown",e=>{
+  if(!$("#lb").classList.contains("show"))return;
+  if(e.key==="Escape")close();else if(e.key==="ArrowLeft")show(cur-1);else if(e.key==="ArrowRight")show(cur+1);
+});
+
+$("#themeBtn").onclick=()=>{
+  const r=document.documentElement;
+  const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme=dark?"light":"dark";
+  try{localStorage.setItem("argTheme",r.dataset.theme)}catch(e){}
+};
+</script>
+</body>
+</html>
