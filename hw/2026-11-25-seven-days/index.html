@@ -40,6 +40,8 @@ header{background:var(--surface);border-bottom:1px solid var(--line);position:st
 .btn:hover{color:var(--text)}
 
 main.wrap{padding-top:22px;padding-bottom:60px}
+.wip{display:flex;gap:12px;align-items:center;background:#fbf1dc;color:#7a4d00;border:1px dashed #a86a00;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:15px}
+.wip b{font-size:13px;text-transform:uppercase;letter-spacing:.06em;background:#a86a00;color:#fff;border-radius:999px;padding:2px 10px;white-space:nowrap}
 .task{background:var(--text);color:var(--bg);border-radius:12px;padding:14px 18px;margin-bottom:22px}
 .task .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
 .task p{margin:4px 0 0;font-size:16px}
@@ -89,6 +91,7 @@ h2{font-size:18px;margin:30px 0 12px;font-weight:700}
 </div></header>
 
 <main class="wrap">
+  <div class="wip" role="status"><b>Не готово</b><span>Шаблон: задание ещё выполняется, отчёт после 7 рабочих дней будет дописан позже.</span></div>
   <div class="task">
     <div class="lbl">Задание</div>
     <p>Сформулировать три реальных рабочих обязательства. Руководитель выбирает одно, и его нужно выполнять 7 рабочих дней подряд.</p>
@@ -113,7 +116,7 @@ h2{font-size:18px;margin:30px 0 12px;font-weight:700}
     </figure>
   </div>
 
-  <h2>Отчёт: фото приёмов пищи <span style="color:var(--muted);font-weight:500;font-size:15px" id="cnt"></span></h2>
+  <h2>Отчёт: фото приёмов пищи <span class="badge" style="background:#a86a00;color:#fff;font-size:12px;vertical-align:2px">черновик</span> <span style="color:var(--muted);font-weight:500;font-size:15px" id="cnt"></span></h2>
   <ul class="grid" id="grid"></ul>
 </main>
 

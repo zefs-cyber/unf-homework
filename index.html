@@ -53,6 +53,7 @@ summary .cnt{margin-left:auto;font-weight:500}
 .hw .d small{display:block;font-weight:500;font-size:11px}
 .hw .ti{display:block;font-weight:600;line-height:1.3}
 .hw .st{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.hw .draft{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#fbf1dc;color:#a86a00;vertical-align:1px;white-space:nowrap}
 
 .foot{border-top:1px solid var(--line);padding:10px;display:flex;gap:6px;flex-wrap:wrap}
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 10px;cursor:pointer;font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
@@ -63,7 +64,7 @@ summary .cnt{margin-left:auto;font-weight:500}
 @media (min-width:901px){
 body.collapsed aside{width:var(--side-w-min)}
 body.collapsed .brand{padding:18px 16px 14px}
-body.collapsed .brand .t,body.collapsed summary,body.collapsed .hw .ti,body.collapsed .hw .st,body.collapsed .foot .lbl{display:none}
+body.collapsed .brand .t,body.collapsed summary,body.collapsed .hw .ti,body.collapsed .hw .draft,body.collapsed .hw .st,body.collapsed .foot .lbl{display:none}
 body.collapsed nav{padding:10px 8px}
 body.collapsed details{display:block}
 body.collapsed details:not([open]) > .hw{display:grid}
@@ -123,7 +124,7 @@ $("#nav").innerHTML=groups.filter(g=>g.items.length).map(g=>`
   <details open><summary>${esc(g.title)}<span class="cnt">${g.items.length}</span></summary>
   ${g.items.map(h=>`<a class="hw" href="#${esc(h.id)}" data-id="${esc(h.id)}" title="${esc(h.title)}">
     <span class="d">${dm(h.date)}<small>${esc(h.type||"")}</small></span>
-    <span><span class="ti">${esc(h.title)}</span>${h.subtitle?`<span class="st">${esc(h.subtitle)}</span>`:""}</span></a>`).join("")}
+    <span><span class="ti">${esc(h.title)}${h.draft?`<span class="draft">Не готово</span>`:""}</span>${h.subtitle?`<span class="st">${esc(h.subtitle)}</span>`:""}</span></a>`).join("")}
   </details>`).join("");
 
 function show(id){
