@@ -40,8 +40,17 @@ header{background:var(--surface);border-bottom:1px solid var(--line);position:st
 .btn:hover{color:var(--text)}
 
 main.wrap{padding-top:22px;padding-bottom:60px}
-.wip{display:flex;gap:12px;align-items:center;background:#fbf1dc;color:#7a4d00;border:1px dashed #a86a00;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:15px}
-.wip b{font-size:13px;text-transform:uppercase;letter-spacing:.06em;background:#a86a00;color:#fff;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.done{display:inline-flex;gap:8px;align-items:center;background:var(--good-bg);color:var(--good);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:14px}
+.score{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);display:grid;grid-template-columns:150px 1fr;overflow:hidden}
+@media (max-width:640px){.score{grid-template-columns:1fr}}
+.score .big{background:var(--good-bg);color:var(--good);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+.score .big b{font-size:44px;line-height:1;font-weight:700}.score .big b small{font-size:20px;opacity:.7}
+.score .big span{font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-top:6px;font-weight:600}
+.score .rows{padding:6px 18px}
+.score .row{display:flex;gap:12px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.score .row b{white-space:nowrap}
+.score blockquote{margin:12px 0 10px;padding:0 0 0 12px;border-left:3px solid var(--good);font-size:16px}
+.score blockquote span{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
 .task{background:var(--text);color:var(--bg);border-radius:12px;padding:14px 18px;margin-bottom:22px}
 .task .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
 .task p{margin:4px 0 0;font-size:16px}
@@ -91,7 +100,7 @@ h2{font-size:18px;margin:30px 0 12px;font-weight:700}
 </div></header>
 
 <main class="wrap">
-  <div class="wip" role="status"><b>Не готово</b><span>Шаблон: задание ещё выполняется, отчёт после 7 рабочих дней будет дописан позже.</span></div>
+  <div class="done" role="status">✓ Выполнено · оценено руководителем</div>
   <div class="task">
     <div class="lbl">Задание</div>
     <p>Сформулировать три реальных рабочих обязательства. Руководитель выбирает одно, и его нужно выполнять 7 рабочих дней подряд.</p>
@@ -103,6 +112,16 @@ h2{font-size:18px;margin:30px 0 12px;font-weight:700}
     <div class="fact"><span>Период</span>25.11 – 3.12</div>
   </div>
 
+  <h2>Оценка руководителя</h2>
+  <div class="score">
+    <div class="big"><b>7<small>/10</small></b><span>Итог</span></div>
+    <div class="rows">
+      <div class="row"><span>Конкретное обязательство: организация и исполнение</span><b>7 / 10</b></div>
+      <div class="row"><span>Контроль и коррекция: самостоятельность, действия при трудностях</span><b>7 / 10</b></div>
+      <blockquote><span>Комментарий руководителя</span>Отсутсвует привычка и ему надо напоминать если бы была привычка то 10</blockquote>
+    </div>
+  </div>
+
   <h2>Три обязательства</h2>
   <div class="top">
     <ol class="commit">
@@ -111,12 +130,12 @@ h2{font-size:18px;margin:30px 0 12px;font-weight:700}
       <li class="pick"><span class="n">03</span><span class="t">Следить за тем чтобы я кушал 3 раза в день (ПП)</span><span class="badge">✓ Выбрано</span></li>
     </ol>
     <figure class="sheet">
-      <button data-i="0" aria-label="Открыть фото бланка"><img src="img/blank.jpg" alt="Бланк домашней работы «Семь дней моего слова» с тремя обязательствами"></button>
-      <figcaption>Бланк с обязательствами</figcaption>
+      <button data-i="0" aria-label="Открыть фото бланка"><img src="img/signed.jpg" alt="Подписанный бланк «Семь дней моего слова»: выбрано №3, оценки 7 и 7"></button>
+      <figcaption>Подписанный бланк с оценкой</figcaption>
     </figure>
   </div>
 
-  <h2>Отчёт: фото приёмов пищи <span class="badge" style="background:#a86a00;color:#fff;font-size:12px;vertical-align:2px">черновик</span> <span style="color:var(--muted);font-weight:500;font-size:15px" id="cnt"></span></h2>
+  <h2>Отчёт: фото приёмов пищи <span style="color:var(--muted);font-weight:500;font-size:15px" id="cnt"></span></h2>
   <ul class="grid" id="grid"></ul>
 </main>
 
@@ -131,7 +150,7 @@ h2{font-size:18px;margin:30px 0 12px;font-weight:700}
 <script>
 const $=s=>document.querySelector(s);
 const MEALS=17;
-const PICS=[{src:"img/blank.jpg",cap:"Бланк с обязательствами"}];
+const PICS=[{src:"img/signed.jpg",cap:"Подписанный бланк с оценкой"}];
 for(let i=1;i<=MEALS;i++)PICS.push({src:`img/meal-${String(i).padStart(2,"0")}.jpg`,cap:`Приём пищи ${i} из ${MEALS}`});
 
 $("#cnt").textContent=`· ${MEALS} фото`;

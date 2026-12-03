@@ -39,9 +39,8 @@ window.HOMEWORKS = [
     module: "m2",
     date: "2026-11-25",
     type: "ДЗ",
-    draft: true,
     title: "Семь дней моего слова",
-    subtitle: "3 обязательства, выбрано №3: есть 3 раза в день",
+    subtitle: "Выбрано №3: есть 3 раза в день · итог 7/10",
     path: "hw/2026-11-25-seven-days/index.html"
   }
 ];
